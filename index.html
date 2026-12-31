@@ -161,7 +161,18 @@ body:not(.staff):not(.member62) main>#welcome64{display:flex!important}body.memb
 .filters610 label:has(:checked){background:#e2f6ee;color:#065f46;border-color:#54a98b!important}
 #collect66 .filters610 input[type=checkbox]{width:16px;height:16px;margin:0;accent-color:#066450}
 @media(max-width:700px){#collect66 .filters610{gap:5px}#collect66 .filters610 #search67{flex-basis:100%}#collect66 .filters610 label{flex:1;padding:6px 3px;gap:4px;font-size:12px}}
-</style></head>
+</style><style>
+#meet611{border:1px solid #d3e2dd;background:white;border-radius:14px;padding:16px;color:#163e36}
+#meet611 header{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px}
+#meet611 h2{font-size:17px;font-weight:700;flex:1}
+#meet611 input{border:1px solid #b9d3cd;padding:6px;border-radius:8px}
+.flow611{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
+.flow611 div{border-radius:10px;padding:12px;background:#f2f6fa;font-size:13px}
+.flow611 div:nth-child(2){background:#e5f7ed}.flow611 div:nth-child(3){background:#fff1df}.flow611 div:last-child{background:#115744;color:white}
+.flow611 b{display:block;font-size:18px;overflow-wrap:anywhere;margin:4px 0}
+.flow611 small,#meet611 details{font-size:12px;line-height:1.55}#meet611 summary{cursor:pointer;font-weight:600}
+@media(max-width:720px){.flow611{grid-template-columns:repeat(2,minmax(0,1fr))}.flow611 b{font-size:15px}#meet611 h2{flex-basis:100%}}
+</style><style>#collect66 .all611{font-size:12px;margin-top:6px}#collect66 .all611[aria-pressed=true]{background:#fff0de;color:#883700}</style><style>.terms611{border:1px solid #b9ded1;border-radius:14px;background:white;color:#27483e;padding:18px;font-size:14px;line-height:1.55}.terms611 h2{font-size:18px;font-weight:bold;color:#075744}.terms611 ul{list-style:disc;margin:12px 0 12px 20px}.terms611 li{margin-bottom:7px}.terms611 p:last-child{padding:12px;background:#edf8f3;border-radius:8px}</style></head>
 <body class="bg-slate-100 text-slate-800 min-h-screen">
 
   <!-- LOADING OVERLAY -->
@@ -227,6 +238,7 @@ body:not(.staff):not(.member62) main>#welcome64{display:flex!important}body.memb
       </div>
     </section>
 
+    <section id="meet611"></section>
     <!-- NAVIGASI TAB -->
     <nav class="flex flex-wrap gap-2 border-b border-slate-200 pb-2">
       <button onclick="gantiTab('nasabah')" id="tab-nasabah">Nasabah</button>
@@ -417,7 +429,12 @@ body:not(.staff):not(.member62) main>#welcome64{display:flex!important}body.memb
     </section>
 
     <!-- ================= TAB PENGATURAN & AKUN (BENDAHARA) ================= -->
-    <section id="panel-pengaturan" class="hidden space-y-5">
+    <section id="panel-pengaturan" class="hidden space-y-5"><div class="terms611"><h2>Kesepakatan warga</h2>
+<p>Transaksi simpan pinjam dicatat saat pertemuan PKK RT. Bunga dihitung sesuai akad masing-masing pinjaman.</p>
+<ul><li><b>Satu kali bunga per bulan kalender (WIB) untuk setiap pinjaman.</b> Setelah bunga bulan tersebut dibayar, pembayaran kedua, ketiga dan seterusnya langsung mengurangi pokok.</li>
+<li><b>Tunggakan</b> dibayar dari periode tertua. Bunga tiap periode yang belum dibayar tetap diperhitungkan, tanpa denda atau bunga berbunga.</li>
+<li><b>Pelunasan</b> mencakup seluruh sisa pokok dan bunga yang masih harus dibayar. Bunga yang sudah dibayar tidak ditagih lagi.</li></ul>
+<p>Contoh dengan bunga menurun 2% dan sisa pokok Rp500.000 tanpa tunggakan. Pembayaran pertama Rp110.000 terdiri dari Rp10.000 bunga dan Rp100.000 pokok. Pembayaran kedua Rp100.000 mengurangi pokok menjadi Rp300.000. Jika dilunasi pada bulan yang sama, cukup bayar Rp300.000.</p></div>
 
       <!-- ATURAN SISTEM -->
       <div class="bg-white rounded-xl p-5 shadow-sm border border-emerald-200 space-y-4">
@@ -873,7 +890,8 @@ body:not(.staff):not(.member62) main>#welcome64{display:flex!important}body.memb
     const staff=['UTAMA','PENDAMPING'].includes(SESSION?.peran);
     document.body.classList.toggle('staff',staff);
     document.body.classList.toggle('member62',SESSION?.peran==='NASABAH');
-    if(!staff) return portalView();
+    if(!staff){el('meet611').replaceChildren();return portalView()}
+    meeting611();
     directory();queueView();
     document.getElementById('sumTabungan').textContent = rp(STATE.totalTabunganGlobal);
     document.getElementById('sumJmlPenabung').textContent = STATE.nasabah.length + ' nasabah · '+STATE.penabung.length+' rekening';
@@ -1091,7 +1109,7 @@ body:not(.staff):not(.member62) main>#welcome64{display:flex!important}body.memb
     container.innerHTML = list.map(p => {
       const est = hitungEstimasi(p.sisaPokok, p.basisBunga, p.skemaBunga, p.cicilanBulanan, p.bungaPersen, p.porsiPenabungPersen);
       const dasarBunga = p.skemaBunga === 'FLAT' ? p.basisBunga : p.sisaPokok;
-      const bungaSkrg = p.status === 'AKTIF' ? Math.round(dasarBunga * (p.bungaPersen / 100)) : 0;
+      const bungaSkrg = p.status === 'AKTIF' && !p.paid611 ? Math.round(dasarBunga * (p.bungaPersen / 100)) : 0;
       const jasaSkrg = Math.round(bungaSkrg * (p.porsiPenabungPersen / 100));
       const kasSkrg = bungaSkrg - jasaSkrg;
       const pokokBlnIni = Math.min(p.cicilanBulanan, p.sisaPokok);
@@ -1117,7 +1135,7 @@ body:not(.staff):not(.member62) main>#welcome64{display:flex!important}body.memb
               ${p.ar?(isAdmin&&p.enabled&&p.ar.dates.length?`<button class="ubah" onclick="pay68(${STATE.pinjaman.indexOf(p)})">Bayar tunggakan</button>`:''): `<button onclick="salinWA('${esc(p.id)}')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-medium">Salin Info WA</button>`}
               ${isAdmin && !p.ar && p.enabled && p.status === 'AKTIF' ? `
                 <button onclick="bukaModalTopUp('${esc(p.id)}')" class="px-2.5 py-1 rounded-lg bg-blue-100 hover:bg-blue-200 text-blue-800 text-xs font-semibold">+ Top-Up</button>
-                <button onclick="bukaModalBayar('${esc(p.id)}')" class="px-2.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold">Bayar Angsuran</button>
+                <button onclick="bukaModalBayar('${esc(p.id)}')" class="px-2.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold">${p.paid611?'Tambah pokok / Lunasi':'Bayar Angsuran'}</button>
               ` : ''}
             </div>
           </div>
@@ -1129,7 +1147,7 @@ body:not(.staff):not(.member62) main>#welcome64{display:flex!important}body.memb
               <div class="text-slate-400">Basis Bunga: ${rp(p.basisBunga)}</div>
             </div>
             <div class="${p.ar?'col-span-2':''}">
-              ${p.ar?info68(p):`<div class="text-slate-400">Kewajiban Bulan Ini</div>
+              ${p.ar?info68(p):`<div class="text-slate-400">${p.paid611?'Tambahan pokok · bunga sudah dibayar':'Kewajiban Bulan Ini'}</div>
               <div class="font-bold text-sm text-emerald-700">${p.status === 'AKTIF' ? rp(pokokBlnIni + bungaSkrg) : 'Lunas'}</div>
               <div class="text-slate-500">${p.status === 'AKTIF' ? `Pokok ${rp(pokokBlnIni)} + Bunga ${rp(bungaSkrg)}` : '-'}</div>
             </div>
@@ -1391,6 +1409,7 @@ body:not(.staff):not(.member62) main>#welcome64{display:flex!important}body.memb
     document.getElementById('bIdPinjaman').value = p.id;
     document.getElementById('bInfoKontrak').innerHTML = `
       <div><strong>${esc(p.peminjam)}</strong> (${esc(p.id)}) • <strong>${esc(p.modelSistem)}</strong> / <strong>${esc(p.skemaBunga)} ${p.bungaPersen}%</strong></div>
+      ${p.paid611?'<p>Bunga bulan ini telah dibayar. Seluruh pembayaran tambahan mengurangi pokok.</p>':''}
       <div>Sisa Pokok: <strong>${rp(p.sisaPokok)}</strong> • Basis Bunga: ${rp(p.basisBunga)}</div>
     `;
     document.getElementById('bPokok').value = Math.min(p.cicilanBulanan, p.sisaPokok);
@@ -1411,7 +1430,7 @@ body:not(.staff):not(.member62) main>#welcome64{display:flex!important}body.memb
     if (!p) return;
     const pokok = Math.min(Number(document.getElementById('bPokok').value) || 0, p.sisaPokok);
     const dasar = p.skemaBunga === 'FLAT' ? p.basisBunga : p.sisaPokok;
-    const bunga = Math.round(dasar * (p.bungaPersen / 100));
+    const bunga = quote66(p)[5];
     const jasa = Math.round(bunga * (p.porsiPenabungPersen / 100));
     const kas = bunga - jasa;
     const infoJasa = p.modelSistem === 'POOL'
@@ -1428,8 +1447,11 @@ body:not(.staff):not(.member62) main>#welcome64{display:flex!important}body.memb
   }
 
   async function submitBayar() {
+    const p=STATE.pinjaman.find(v=>v.id===el('bIdPinjaman').value),n=Number(el('bPokok').value);
+    if(!p||!Number.isSafeInteger(n)||n<0||n>p.sisaPokok||n+quote66(p)[5]<=0)return alert('Periksa pokok pembayaran.');
+    if(p.paid611&&!confirm('Bunga bulan ini sudah tercatat. Simpan tambahan pokok '+rp(n)+' untuk '+p.peminjam+'?'))return;
     const res = await kirimAksi({
-      action: 'bayarAngsuran',
+      action: 'bayarAngsuran',confirm611:!!p.paid611,
       idPinjaman: document.getElementById('bIdPinjaman').value,
       bayarPokok: Number(document.getElementById('bPokok').value) || 0
     });
@@ -1532,7 +1554,7 @@ body:not(.staff):not(.member62) main>#welcome64{display:flex!important}body.memb
     const p = STATE.pinjaman.find(x => x.id === id);
     if (!p) return;
     const dasar = p.skemaBunga === 'FLAT' ? p.basisBunga : p.sisaPokok;
-    const bunga = p.status === 'AKTIF' ? Math.round(dasar * (p.bungaPersen / 100)) : 0;
+    const bunga = p.status === 'AKTIF' && !p.paid611 ? Math.round(dasar * (p.bungaPersen / 100)) : 0;
     const jasa = Math.round(bunga * (p.porsiPenabungPersen / 100));
     const kas = bunga - jasa;
     const pokokBlnIni = Math.min(p.cicilanBulanan, p.sisaPokok);
@@ -1543,7 +1565,7 @@ body:not(.staff):not(.member62) main>#welcome64{display:flex!important}body.memb
       `Model/Skema: ${p.modelSistem} / ${p.skemaBunga} (${p.bungaPersen}%/bln)\n` +
       `Sisa Pokok: ${rp(p.sisaPokok)}\n` +
       (p.status === 'AKTIF'
-        ? `*Kewajiban Bulan Ini:*\n- Pokok: ${rp(pokokBlnIni)}\n- Jasa Penabung (${p.porsiPenabungPersen}%): ${rp(jasa)}\n- Kas RT 42 (${p.porsiKasPersen}%): ${rp(kas)}\n*Total Bayar: ${rp(pokokBlnIni + bunga)}*`
+        ? `*${p.paid611?"Tambahan pokok tanpa bunga":"Kewajiban Bulan Ini"}:*\n- Pokok: ${rp(pokokBlnIni)}\n- Jasa Penabung (${p.porsiPenabungPersen}%): ${rp(jasa)}\n- Kas RT 42 (${p.porsiKasPersen}%): ${rp(kas)}\n*Total Bayar: ${rp(pokokBlnIni + bunga)}*`
         : `Status: *LUNAS*`);
 
     navigator.clipboard.writeText(teks).then(() => alert('Rincian berhasil disalin, siap ditempel ke WhatsApp.'));
@@ -1558,7 +1580,7 @@ function portalView(){
     const icons=['M4 6h16v14H4z M4 6l13-3v3 M15 11h5v4h-5z','M3 7h17l-4-4M21 17H4l4 4','M12 21V11M12 14C5 14 3 10 3 5c7 0 9 4 9 9ZM12 11c0-6 4-8 9-8 0 6-4 8-9 8Z','M2 9l10-6 10 6H2ZM5 12v6m7-6v6m7-6v6M3 21h18'];
     el('portal').innerHTML=`${visible?`<div class="heading64"><h2>Ringkasan keuangan</h2><span>Angka perkiraan · jt = juta rupiah</span></div>
     <div class="publicGrid">${STATE.ringkas.map((v,i)=>`<article><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[i]}"/></svg><p>${['Tabungan warga','Dana dipinjam','Jasa penabung','Kas RT'][i]}</p><b>${esc(v)}</b></article>`).join('')}</div>`:''}
-    <article class="rule64"><div><h2>Aturan pinjaman</h2><p>Bunga pinjaman baru <strong>${Number(s.bungaPersen)}% per bulan</strong>.</p><p>Untuk membuat akun, hubungi bendahara RT.</p></div>
+    <article class="rule64"><div><h2>Aturan pinjaman</h2><p>Bunga pinjaman baru <strong>${Number(s.bungaPersen)}% per bulan</strong>.</p><p>Bunga hanya sekali per pinjaman per bulan kalender WIB. Setelah bunga bulan itu dibayar, pembayaran berikutnya mengurangi pokok. Tunggakan tetap dihitung per periode.</p><p>Untuk membuat akun, hubungi bendahara RT.</p></div>
     <div><h2>Pembagian jasa</h2><div class="bar64"><div style="width:${Number(s.porsiPenabungPersen)}%"></div></div><div class="flex justify-between gap-2 text-sm"><strong>${Number(s.porsiPenabungPersen)}% penabung</strong><b style="color:#965912">${Number(s.porsiKasPersen)}% kas RT</b></div></div></article>`;
     return;
   }
@@ -1570,7 +1592,7 @@ function portalView(){
     <article><h2>Tabungan saya</h2>${STATE.penabung.map(p=>`
     <p>${esc(p.nama)} • ${esc(p.id)}</p><b class="text-2xl">${rp(p.totalTabungan)}</b>
     <p>Jasa terkumpul ${rp(p.totalJasa)} · Dana terikat ${rp(p.terkunciPatungan)}</p><hr>`).join('')||'Belum ada tabungan tertaut.'}</article>
-    <article><h2>Pinjaman saya</h2><button onclick="applyLoan('BARU')">Ajukan pinjaman baru</button><p>Saldo berubah setelah bendahara mengonfirmasi transaksi.</p>${STATE.pinjaman.map(p=>`
+    <article><h2>Pinjaman saya</h2><p>Bunga dihitung sekali per pinjaman per bulan kalender WIB. Tunggakan mengikuti masing-masing periode.</p><button onclick="applyLoan('BARU')">Ajukan pinjaman baru</button><p>Saldo berubah setelah bendahara mengonfirmasi transaksi.</p>${STATE.pinjaman.map(p=>`
     <p>${esc(p.id)} • ${esc(p.status)} · Cair ${esc(p.tanggalCair)}</p>${gap67(p)}<b>Sisa pokok ${rp(p.sisaPokok)}</b>
     <p>Pokok awal ${rp(p.pokokAwal)} · Cicilan pokok ${rp(p.cicilanBulanan)} · Tenor ${p.tenorBulan} bulan</p>
     <p>Bunga ${p.bungaPersen}% per bulan (${esc(p.skemaBunga)}) · Sudah dibayar ${rp(p.totalBungaBayar)} bunga</p>
@@ -1721,10 +1743,55 @@ function open65(){
  update();box.showModal();
 }
 function quote66(p){
- const bunga=Math.round((p.skemaBunga==='FLAT'?p.basisBunga:p.sisaPokok)*(p.bungaPersen/100));
+ const bunga=p.paid611?0:Math.round((p.skemaBunga==='FLAT'?p.basisBunga:p.sisaPokok)*(p.bungaPersen/100));
  const pokok=Math.min(p.cicilanBulanan,p.sisaPokok);
  return [p.id,p.owner,p.peminjam,p.sisaPokok,pokok,bunga,pokok+bunga,p.sisaPokok-pokok];
 }
+function colors611(parts){
+ const key='xl/styles.xml';
+ const fills=['FFF2BA','DDF4EA','0D584B'].map(c=>'<x:fill><x:patternFill patternType="solid"><x:fgColor rgb="FF'+c+'"/><x:bgColor indexed="64"/></x:patternFill></x:fill>').join('');
+ const styles=[[4,1,201],[4,1,0],[5,2,201],[6,3,201],[6,3,0]].map(([fill,font,fmt])=>'<x:xf numFmtId="'+fmt+'" fontId="'+font+'" fillId="'+fill+'" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1"><x:alignment vertical="center"/></x:xf>').join('');
+ parts[key]=parts[key].replace('fills count="4"','fills count="7"').replace('</x:fills>',fills+'</x:fills>').replace('fonts count="3"','fonts count="4"').replace('</x:fonts>','<x:font><x:b/><x:sz val="11"/><x:color rgb="FFFFFFFF"/><x:name val="Calibri"/></x:font></x:fonts>').replace('cellXfs count="12"','cellXfs count="17"').replace('</x:cellXfs>',styles+'</x:cellXfs>');
+}
+function footer611(end){
+ const r=end+1;
+ return '<x:row r="'+r+'" ht="29" customHeight="1">'+Array.from('ABCDEFGHIJKLM',c=>{
+  const label={A:'TOTAL PERTEMUAN',D:'Pokok / bunga',K:'Total diterima'}[c];
+  const range=c+'2:'+c+end;
+  const formula=c==='M'?'L'+r:c==='L'?'IF(COUNTIF(M2:M'+end+',"Periksa")>0,"Periksa",SUM('+range+'))':'EFG'.includes(c)?'SUM('+range+')':'';
+  return '<x:c r="'+c+r+'" s="'+(formula?15:16)+'"'+(label?' t="inlineStr"><x:is><x:t>'+label+'</x:t></x:is>':formula?'><x:f>'+esc(formula)+'</x:f><x:v>0</x:v>':'>')+'</x:c>';
+ }).join('')+'</x:row>';
+}
+
+function meeting611(day){
+ const box=el('meet611'),today=new Date(Date.now()+25200000).toISOString().slice(0,10);
+ day=day||el('day611')?.value||today;
+ const cur=Number(STATE.totalTabunganGlobal||0)-Number(STATE.totalDipinjamGlobal||0)+Number(STATE.kasRT||0)+STATE.penabung.reduce((s,p)=>s+Number(p.totalJasa||0),0);
+ let end=cur,deposit=0,draw=0,loan=0,paid=0,principal=0,unknown=0,net=0,count=0;
+ for(const r of STATE.riwayat){
+  if(r.batal)continue;
+  const date=String(r.tanggal).slice(0,10),k=r.jenis,v=Number(r.nominal);
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date))continue;
+  const repay=['ANGSURAN','PELUNASAN'].includes(k),out=['CAIR_PINJAMAN','TOPUP_PINJAMAN','TARIK_TABUNGAN'].includes(k);
+  if(!out&&!repay&&k!=='SETOR_TABUNGAN')continue;
+  const flow=out?-v:v;
+  if(date>day)end-=flow;
+  if(date!==day)continue;
+  count++;net+=flow;
+  if(repay){paid+=v;if(Number.isFinite(r.pokok611))principal+=r.pokok611;else unknown++}
+  else if(k==='SETOR_TABUNGAN')deposit+=v;
+  else if(k==='TARIK_TABUNGAN')draw+=v;
+  else loan+=v;
+ }
+ const item=(title,value,hint)=>`<div><span>${title}</span><b>${rp(value)}</b><small>${hint}</small></div>`;
+ box.innerHTML=`<header><h2>Kas pertemuan PKK</h2><label>Tanggal <input id="day611" type="date" min="2000-01-01" max="${today}" value="${day}"></label><button type="button" class="ubah" onclick="meeting611('${today}')">Hari ini</button></header>
+ <div class="flow611">${item('Saldo awal',end-net,'Sebelum pertemuan')}${item('Uang masuk',deposit+paid,'Setoran '+rp(deposit)+' · Angsuran dan pelunasan '+rp(paid))}${item('Uang keluar',loan+draw,'Pencairan dan tambahan '+rp(loan)+' · Penarikan '+rp(draw))}${item('Saldo akhir',end,'Perubahan '+(net>0?'+':'')+rp(net))}</div>
+ <details><summary>${count} transaksi · Rincian dan cara mencocokkan kas</summary>
+ <p>${unknown?'Sebagian angsuran lama belum memiliki rincian pokok dan bunga.':'Pokok diterima '+rp(principal)+' · Bunga diterima '+rp(paid-principal)+'.'} Bunga sudah termasuk dalam uang masuk.</p>
+ <p>Saldo akhir mencakup dana tabungan yang belum dipinjamkan, jasa penabung dan kas RT. Saldo dihitung mundur dari posisi terakhir sesuai transaksi tercatat. Cocokkan dengan uang tunai dan saldo bank. Periksa catatan awal jika riwayat lama belum lengkap.</p></details>`;
+ el('day611').onchange=e=>{if(e.target.value&&e.target.validity.valid)meeting611(e.target.value)};
+}
+
 function excel610(line,n,end){
  const a=line.l?.p.ar,q=line.q,j='J'+n,i='I'+n,d='D'+n,g='G'+n;
  const months=a?.dates.length||0;
@@ -1758,6 +1825,7 @@ function template66(records,joint=false){
   for(const k in parts)parts[k]=parts[k].replaceAll('Total bayar','Setoran (Rp)').replaceAll('Angsuran','Gabungan').replaceAll('Pokok','Pokok dibayar').replaceAll('Bunga','Bunga dibayar').replaceAll('Sisa akhir','Sisa pinjaman').replaceAll('Bayar (YA)','Biasa (YA)');
   const sheet='xl/worksheets/sheet1.xml',table='xl/tables/table1.xml';
   parts[sheet]=parts[sheet].replace('</x:cols>','<x:col min="10" max="10" width="24" customWidth="1"/><x:col min="11" max="11" width="42" customWidth="1"/><x:col min="12" max="13" width="22" customWidth="1"/></x:cols>').replace('</x:row>','<x:c r="J1" s="11" t="str"><x:v>Bulan dibayar</x:v></x:c><x:c r="K1" s="11" t="str"><x:v>Periode tersedia</x:v></x:c><x:c r="L1" s="11" t="str"><x:v>Total baris</x:v></x:c><x:c r="M1" s="11" t="str"><x:v>Total nasabah</x:v></x:c></x:row>').replace('dataValidations count="1"','dataValidations count="2"').replace('</x:dataValidations>','<x:dataValidation type="whole" operator="between" allowBlank="1" showErrorMessage="1" sqref="J2:J'+end+'"><x:formula1>0</x:formula1><x:formula2>1200</x:formula2></x:dataValidation></x:dataValidations>');
+  colors611(parts);
   parts['xl/workbook.xml']=parts['xl/workbook.xml'].replace('</x:workbook>','<x:calcPr calcMode="auto" fullCalcOnLoad="1"/></x:workbook>');
   parts[table]=parts[table].replaceAll('I201','M'+end).replace('tableColumns count="9"','tableColumns count="13"').replace('</x:tableColumns>','<x:tableColumn id="10" name="Bulan dibayar"/><x:tableColumn id="11" name="Periode tersedia"/><x:tableColumn id="12" name="Total baris"/><x:tableColumn id="13" name="Total nasabah"/></x:tableColumns>');
  }
@@ -1765,12 +1833,12 @@ function template66(records,joint=false){
  const rows=Array.from({length:end-1},(_,i)=>{
    const values=eligible[i]?.q||[],n=i+2,calc=joint&&eligible[i]?excel610(eligible[i],n,end):{};
    return '<x:row r="'+n+'">'+Array.from(joint?'ABCDEFGHIJKLM':'ABCDEFGHI',(col,j)=>{
-     if(calc[col])return '<x:c r="'+col+n+'" s="6"><x:f>'+esc(calc[col])+'</x:f><x:v>'+(col==='H'?values[3]||0:0)+'</x:v></x:c>';
-     const prefix='<x:c r="'+col+n+'" s="'+(j<3||j===10?5:j===8||joint&&(j===6||j===9)?7:6)+'"',v=values[j];
+     if(calc[col])return '<x:c r="'+col+n+'" s="14"><x:f>'+esc(calc[col])+'</x:f><x:v>'+(col==='H'?values[3]||0:0)+'</x:v></x:c>';
+     const prefix='<x:c r="'+col+n+'" s="'+(j<3||j===10?5:joint&&j===6?12:joint&&(j===8||j===9)?13:j===8?7:6)+'"',v=values[j];
      return prefix+(v==null?' />':j<3||j===10?' t="inlineStr"><x:is><x:t>'+esc(v)+'</x:t></x:is></x:c>':'><x:v>'+v+'</x:v></x:c>');
    }).join('')+'</x:row>';
  }).join('');
- for(const path of ['xl/worksheets/sheet1.xml','xl/tables/table1.xml'])parts[path]=parts[path].replaceAll('I201','I'+end).replace('ROWS66',()=>rows);
+ for(const path of ['xl/worksheets/sheet1.xml','xl/tables/table1.xml'])parts[path]=parts[path].replaceAll('I201','I'+end).replace('ROWS66',()=>rows+(joint?footer611(end):''));
  const a=document.createElement('a'),url=URL.createObjectURL(zip65(parts));
  a.download=(joint?'Gabungan-RT42-':'Angsuran-RT42-')+el('date66').value+'.xlsx';a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
@@ -1844,7 +1912,7 @@ function open67(){
  }));
  box.innerHTML=`<header><h2>Transaksi gabungan</h2><button id="exit66">Tutup</button></header>
  <div class="tools66"><label>Tanggal<input id="date66" type="date" min="2000-01-01" max="${today}" value="${today}" required></label><button id="template67">Unduh template Excel</button><button id="import67">Impor Excel</button><input hidden type="file" accept=".xlsx" id="file67"></div>
- <p>Excel · G untuk setoran sekali per warga, I = YA untuk angsuran biasa, J untuk jumlah bulan tunggakan sesuai K. Pokok, bunga, sisa dan total otomatis. Total nasabah di M muncul sekali per warga. Kosongkan yang tidak dibayar. Angsuran diproses sebelum setoran.</p>
+ <p>Excel · Kuning untuk isian, hijau untuk hasil otomatis. G untuk setoran sekali per warga, I = YA untuk angsuran biasa, J untuk jumlah bulan tunggakan sesuai K. Pokok, bunga, sisa dan total otomatis. Total nasabah di M muncul sekali per warga. Pelunasan semua pinjaman dipilih di web. Kosongkan yang tidak dibayar. Angsuran diproses sebelum setoran.</p>
  <div class="filters610"><input aria-label="Cari nasabah" id="search67" type="search" placeholder="Cari nasabah"><label><input type="checkbox" id="only67"> Terisi saja</label><label><input type="checkbox" id="late67"> ≥ 3 bulan</label><label><input type="checkbox" id="due69"> Tunggakan</label></div>
  <div id="note66" role="status"></div><div id="list66"></div>
  <footer><div><small id="parts66"></small><strong id="sum66"></strong></div><button id="save66">Simpan sekaligus</button></footer>`;
@@ -1853,7 +1921,7 @@ function open67(){
  <input type="text" aria-label="Setoran ${esc(a.username)}" placeholder="Setoran Rp" inputmode="numeric" maxlength="15">
  ${tabs.length>1?`<select><option value="">Pilih rekening</option>${tabs.map(t=>`<option value="${esc(t.id)}">${esc(t.id)} · ${rp(t.totalTabungan)}</option>`).join('')}</select>`:''}</div>
  ${loans.map(({p,q,blocked})=>p.ar?periods69(p,blocked):`<label><input type="checkbox" ${blocked?'disabled':''}> <b>Bayar ${rp(q[6])}</b> · ${esc(p.id.slice(0,12))} ${p.ar?'· Lihat periode di menu Pinjaman':blocked?'· Periksa pengajuan atau akun':''}
- <small>Pokok ${rp(q[4])} + bunga ${rp(q[5])} · Sisa ${rp(q[3])} → ${rp(q[7])}</small>${gap67(p)}</label>`).join('')}<output></output></section>`).join('')||'Belum ada nasabah aktif.';
+ <small>${p.paid611?'Bunga sudah dibayar · ':''}Pokok ${rp(q[4])} + bunga ${rp(q[5])} · Sisa ${rp(q[3])} → ${rp(q[7])}</small>${gap67(p)}</label>`).join('')}${loans.length&&!loans.some(l=>l.blocked)?'<button class="all611" type="button" aria-pressed="false">Lunasi semua pinjaman</button>':''}<output></output></section>`).join('')||'Belum ada nasabah aktif.';
  const lines=[];
  groups.forEach((g,i)=>{
   g.node=list.children[i];g.field=g.node.querySelector('input');g.sel=g.node.querySelector('div:first-child > select');
@@ -1862,6 +1930,17 @@ function open67(){
     if(l.p.ar)l.period=card.querySelector('select');
     else l.check=card.querySelector('input');
   });
+  const all=g.node.querySelector('.all611');
+  g.setFull=on=>{
+    if(!all)return;
+    g.full=on;all.setAttribute('aria-pressed',String(on));all.textContent=on?'Batalkan pilihan pelunasan':'Lunasi semua pinjaman';
+    for(const l of g.loans){
+      const input=l.period||l.check;input.disabled=on;
+      if(l.period)input.value=on?String(l.p.ar.dates.length):'';
+      else l.check.checked=on;
+    }
+  };
+  if(all)all.onclick=()=>{g.setFull(!g.full);update()};
   const valid=g.loans.filter(l=>!l.blocked);
   for(const l of valid.length?valid:[null]){
     const q=l?[...l.q]:['-',g.a.username,g.a.namaLengkap,null,null,null,null,null];
@@ -1885,18 +1964,24 @@ function open67(){
    }
    for(const {check,period,p,q} of g.loans){
     if(period){
-     const months=Number(period.value),ar=p.ar,v=calc68(ar,months),until=ar.dates[months-1];
+     const months=Number(period.value),ar=p.ar,v=calc68(ar,months,g.full),until=ar.dates[months-1];
      period.nextElementSibling.textContent=months?'Pokok '+rp(v.principal)+' + bunga '+rp(v.interest)+' = '+rp(v.total)+' · Sisa pokok '+rp(v.left)+' · '+(ar.dates.length-months)+' periode tersisa':'Sisa pokok '+rp(ar.balance);
      if(!months)continue;
      if(!allowed69(ar,months)||date.value<until||date.value<ar.last)err='Periksa tanggal dan periode pembayaran';
-     bayar.push({idPinjaman:p.id,owner:a.username,nama:a.namaLengkap,sisa:ar.balance,bayarPokok:v.principal,bunga:v.interest,periods:months,from:ar.dates[0],until});
+     bayar.push({idPinjaman:p.id,owner:a.username,nama:a.namaLengkap,sisa:ar.balance,bayarPokok:v.principal,bunga:v.interest,full:!!g.full,periods:months,from:ar.dates[0],until});
      principal+=v.principal;fee+=v.interest;sum+=v.total;continue;
+    }
+    if(check&&!check.disabled||g.full&&check){
+     const amount=g.full?q[3]:q[4];
+     check.nextElementSibling.textContent=(g.full?'Lunasi ':'Bayar ')+rp(amount+q[5]);
+     check.parentElement.querySelector('small').textContent=(p.paid611?'Bunga sudah dibayar · ':'')+'Pokok '+rp(amount)+' + bunga '+rp(q[5])+' · Sisa '+rp(q[3])+' → '+rp(q[3]-amount);
     }
     if(!check?.checked)continue;
     if(date.value<String(p.tanggalCair).slice(0,10)&&p.tanggalCair)err='Tanggal sebelum pencairan';
+    if(STATE.riwayat.some(r=>!r.batal&&r.idPinjaman===p.id&&r.tanggal.slice(0,10)>date.value))err='Ada transaksi pinjaman lebih baru';
     if(STATE.riwayat.some(r=>!r.batal&&r.idPinjaman===p.id&&['ANGSURAN','PELUNASAN'].includes(r.jenis)&&r.tanggal.slice(0,7)===date.value.slice(0,7)))again.push(a.username);
-    bayar.push({idPinjaman:p.id,owner:a.username,nama:a.namaLengkap,sisa:q[3],bayarPokok:q[4],bunga:q[5]});
-    principal+=q[4];fee+=q[5];sum+=q[6];
+    bayar.push({idPinjaman:p.id,owner:a.username,nama:a.namaLengkap,sisa:q[3],bayarPokok:g.full?q[3]:q[4],bunga:q[5]});
+    principal+=g.full?q[3]:q[4];fee+=q[5];sum+=(g.full?q[3]:q[4])+q[5];
    }
    invalid||=!!err;node.querySelector('output').textContent=err||(sum?'Diterima '+rp(sum):'');
    node.hidden=!err&&((el('due69').checked&&!g.loans.some(l=>l.period))||(el('only67').checked&&!sum)||(el('late67').checked&&!node.querySelector('.late67'))||!(a.namaLengkap+' @'+a.username).toLowerCase().includes(el('search67').value.trim().toLowerCase()));
@@ -1937,7 +2022,7 @@ function open67(){
    }
    if(!tabs.size&&!paid.size)throw Error('Tidak ada transaksi.');
    if((groups.some(g=>g.field.value||g.loans.some(l=>l.check?.checked||l.period?.value)))&&!confirm('Ganti isian dengan data Excel?'))return;
-   for(const g of groups){g.field.value=tabs.get(g)||'';if(g.sel)g.sel.value='';for(const l of g.loans){if(l.period)l.period.value=String(paid.get(l)||'');if(l.check)l.check.checked=paid.has(l)}}
+   for(const g of groups){g.setFull(false);g.field.value=tabs.get(g)||'';if(g.sel)g.sel.value='';for(const l of g.loans){if(l.period)l.period.value=String(paid.get(l)||'');if(l.check)l.check.checked=paid.has(l)}}
    el('due69').checked=false;el('only67').checked=true;el('late67').checked=false;el('search67').value='';list.scrollTop=0;note.textContent='Periksa tanggal, rekening dan total sebelum menyimpan.';
   }catch(e){note.textContent=e.message}
   finally{file.value='';box.inert=false;busy=false;update()}
@@ -1945,12 +2030,13 @@ function open67(){
  save.onclick=async()=>{
   const {setor,bayar,total,dup,again}=update();if(save.disabled)return;
   if(dup.length&&!confirm('Setoran sama sudah ada untuk '+dup.join(', ')+'. Catat lagi?'))return;
-  if(again.length&&!confirm('Sudah membayar bulan ini: '+again.join(', ')+'. Bunga akan dikenakan lagi. Lanjut?'))return;
+  if(again.length&&!confirm('Sudah membayar bulan ini: '+again.join(', ')+'. Periksa rincian tambahan pokok dan bunga sebelum melanjutkan.'))return;
+  if(groups.some(g=>g.full)&&!confirm('Lunasi seluruh pinjaman milik '+groups.filter(g=>g.full).map(g=>g.a.namaLengkap+' @'+g.a.username).join(', ')+'? Pastikan uang sudah diterima.'))return;
   if(bayar.some(x=>x.periods)&&!confirm('Periode tertua dibayar lebih dahulu. Pastikan pokok dan bunga sesuai kesepakatan RT serta uang sudah diterima. Lanjutkan?'))return;
   if(!confirm('Simpan transaksi '+date.value+' · '+el('parts66').textContent+'\nTotal termasuk baris tersembunyi '+rp(total)+'?'))return;
   busy=true;save.disabled=true;box.close();
   const res=await kirimAksi({action:'gabungan67',revisi,tanggal:date.value,setor,bayar,repeatTab:!!dup.length,repeatLoan:!!again.length},'Menyimpan transaksi gabungan…');
-  if(res)alert(res.message);
+  if(res){meeting611(date.value);alert(res.message)}
   else if(SESSION){busy=false;note.textContent='Periksa riwayat sebelum mencoba kembali.';box.oninput=update;update();box.showModal()}
  };
  update();box.showModal();
@@ -1992,7 +2078,7 @@ function open66(){
  box.innerHTML=`<header><h2>Angsuran kolektif</h2><button id="exit66">Tutup</button></header>
  <div class="tools66"><label>Tanggal pembayaran<input id="date66" type="date" min="2000-01-01" max="${today}" required value="${today}"></label>
  <button id="template66">Unduh template Excel</button><button id="import66">Impor Excel</button><input hidden id="file66" type="file" accept=".xlsx"></div>
- <p>Centang pinjaman yang dibayar. Bunga dihitung satu kali per pembayaran. Untuk Excel, isi <b>YA</b> di kolom I dan biarkan kolom lain tetap. Simpan file secara pribadi.</p>
+ <p>Centang pinjaman yang dibayar. Pembayaran biasa berikutnya dalam bulan yang sama hanya mengurangi pokok. Untuk Excel, isi <b>YA</b> di kolom I dan biarkan kolom lain tetap. Simpan file secara pribadi.</p>
  <div style="display:flex;align-items:center;gap:10px"><input id="find66" style="flex:1" type="search" aria-label="Cari pinjaman" placeholder="Cari nama atau ID"><label><input type="checkbox" id="chosen66"> Terpilih saja</label></div>
  <div id="note66" role="status"></div><div id="list66"></div>
  <footer><div><span id="count66"></span><strong id="sum66"></strong><small id="parts66"></small></div><button id="save66">Simpan sekaligus</button></footer>`;
@@ -2065,7 +2151,7 @@ function open66(){
  };
  save.onclick=async()=>{
    const {total,items,repeat,closed}=update();if(save.disabled)return;
-   if(repeat.length&&!confirm('Sudah ada angsuran bulan ini untuk '+repeat.join(', ')+'. Catat pembayaran tambahan dengan bunga lagi?'))return;
+   if(repeat.length&&!confirm('Sudah ada angsuran bulan ini untuk '+repeat.join(', ')+'. Periksa rincian dan lanjutkan pembayaran tambahan?'))return;
    if(!confirm('Simpan '+items.length+' pembayaran pada '+date.value.split('-').reverse().join('/')+' senilai '+rp(total)+'? '+closed+' pinjaman akan lunas.'))return;
    busy=true;save.disabled=true;box.close();
    const res=await kirimAksi({action:'angsuranKolektif',tanggal:date.value,items,ulang:repeat.length>0,revisi},'Menyimpan angsuran kolektif…');
@@ -2114,6 +2200,8 @@ async function readMembers61(file,deposit=false){
   const sheet=await xml('xl/worksheets/sheet1.xml'),rows=new Map();
   for(const cell of sheet.querySelectorAll('sheetData row c')){
     const ref=cell.getAttribute('r'),type=cell.getAttribute('t');
+    if(deposit==='joint'&&/^G[0-9]+$/.test(ref)&&cell.querySelector('f')&&rows.get(Number(ref.slice(1)))?.[0]==='TOTAL PERTEMUAN')continue;
+    if(deposit==='joint'&&/^D[0-9]+$/.test(ref)&&rows.get(Number(ref.slice(1)))?.[0]==='TOTAL PERTEMUAN')continue;
     if(deposit==='joint'&&/^[EFHLM]([2-9]|[1-9]\d+)$/.test(ref))continue;
     if(cell.querySelector('f')||type==='e')throw Error('Sel '+ref+' harus berisi teks, tanpa rumus atau error.');
     const raw=cell.querySelector('v')?.textContent??'';
@@ -2131,7 +2219,12 @@ async function readMembers61(file,deposit=false){
   if(deposit==='joint'){
     const header=rows.get(1)?.join('|').toLowerCase();
     if(!['id pinjaman|username|nama lengkap|sisa awal|pokok dibayar|bunga dibayar|setoran (rp)|sisa pinjaman|biasa (ya)|bulan dibayar|periode tersedia|total baris|total nasabah','id pinjaman|username|nama lengkap|sisa awal|pokok pertama|bunga pertama|setoran (rp)|sisa setelah 1|biasa (ya)|bulan dibayar|periode tersedia||'].includes(header))throw Error('Unduh ulang template Gabungan V6.10.');
-    rows.delete(1);return rows;
+    rows.delete(1);
+    for(const [i,row] of rows)if(row[0]==='TOTAL PERTEMUAN'&&!row[1]){
+     if(row[6]||row[8]||row[9])throw Error('Jangan isi baris total.');
+     rows.delete(i);
+    }
+    return rows;
   }
   if(loan){
     if(rows.get(1)?.join('|').toLowerCase()!==('id pinjaman|username|nama lengkap|sisa awal|pokok|bunga|'+(deposit==='joint'?'setoran (rp)':'total bayar')+'|sisa akhir|bayar (ya)'))throw Error('Gunakan template angsuran kolektif.');
