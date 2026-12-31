@@ -1720,13 +1720,19 @@ function quote66(p){
 }
 function template66(records,joint=false){
  const parts={"xl/workbook.xml":"<?xml version=\"1.0\" encoding=\"utf-8\"?><x:workbook xmlns:x=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><x:sheets><x:sheet name=\"Angsuran\" sheetId=\"1\" r:id=\"R24995c015efc424c\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" /></x:sheets></x:workbook>","xl/styles.xml":"<?xml version=\"1.0\" encoding=\"utf-8\"?><x:styleSheet xmlns:x=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><x:numFmts count=\"2\"><x:numFmt numFmtId=\"200\" formatCode=\"@\" /><x:numFmt numFmtId=\"201\" formatCode=\"#,##0\" /></x:numFmts><x:fonts count=\"3\"><x:font><x:sz val=\"11\" /><x:name val=\"Carlito\" /></x:font><x:font><x:sz val=\"10\" /><x:name val=\"Helvetica Neue\" /></x:font><x:font><x:b /><x:sz val=\"10\" /><x:color rgb=\"FF065F46\" /><x:name val=\"Helvetica Neue\" /></x:font></x:fonts><x:fills count=\"4\"><x:fill><x:patternFill patternType=\"none\" /></x:fill><x:fill><x:patternFill patternType=\"gray125\" /></x:fill><x:fill><x:patternFill patternType=\"solid\"><x:fgColor rgb=\"FFFFF6D8\" /></x:patternFill></x:fill><x:fill><x:patternFill patternType=\"solid\"><x:fgColor rgb=\"FFD1FAE5\" /></x:patternFill></x:fill></x:fills><x:borders count=\"1\"><x:border><x:left /><x:right /><x:top /><x:bottom /><x:diagonal /></x:border></x:borders><x:cellStyleXfs count=\"1\"><x:xf numFmtId=\"0\" fontId=\"0\" fillId=\"0\" borderId=\"0\" /></x:cellStyleXfs><x:cellXfs count=\"12\"><x:xf numFmtId=\"0\" fontId=\"0\" fillId=\"0\" borderId=\"0\" xfId=\"0\" /><x:xf numFmtId=\"200\" fontId=\"0\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" /><x:xf numFmtId=\"201\" fontId=\"0\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" /><x:xf numFmtId=\"0\" fontId=\"0\" fillId=\"2\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" /><x:xf numFmtId=\"0\" fontId=\"1\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" /><x:xf numFmtId=\"200\" fontId=\"1\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" /><x:xf numFmtId=\"201\" fontId=\"1\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" /><x:xf numFmtId=\"0\" fontId=\"1\" fillId=\"2\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" /><x:xf numFmtId=\"0\" fontId=\"1\" fillId=\"3\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" /><x:xf numFmtId=\"0\" fontId=\"2\" fillId=\"3\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" /><x:xf numFmtId=\"0\" fontId=\"2\" fillId=\"3\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><x:alignment horizontal=\"center\" /></x:xf><x:xf numFmtId=\"0\" fontId=\"2\" fillId=\"3\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><x:alignment horizontal=\"center\" vertical=\"center\" /></x:xf></x:cellXfs><x:cellStyles count=\"1\"><x:cellStyle name=\"Normal\" xfId=\"0\" /></x:cellStyles></x:styleSheet>","xl/theme/theme1.xml":"<?xml version=\"1.0\" encoding=\"utf-8\"?><a:theme name=\"ChatGPT\" xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\"><a:themeElements><a:clrScheme name=\"ChatGPT\"><a:dk1><a:sysClr val=\"windowText\" lastClr=\"000000\" /></a:dk1><a:lt1><a:sysClr val=\"window\" lastClr=\"FFFFFF\" /></a:lt1><a:dk2><a:srgbClr val=\"0E2841\" /></a:dk2><a:lt2><a:srgbClr val=\"E8E8E8\" /></a:lt2><a:accent1><a:srgbClr val=\"156082\" /></a:accent1><a:accent2><a:srgbClr val=\"E97132\" /></a:accent2><a:accent3><a:srgbClr val=\"196B24\" /></a:accent3><a:accent4><a:srgbClr val=\"0F9ED5\" /></a:accent4><a:accent5><a:srgbClr val=\"A02B93\" /></a:accent5><a:accent6><a:srgbClr val=\"4EA72E\" /></a:accent6><a:hlink><a:srgbClr val=\"467886\" /></a:hlink><a:folHlink><a:srgbClr val=\"96607D\" /></a:folHlink></a:clrScheme><a:fontScheme name=\"Office\"><a:majorFont><a:latin typeface=\"Calibri Light\" /><a:ea typeface=\"Calibri Light\" /><a:cs typeface=\"Calibri Light\" /></a:majorFont><a:minorFont><a:latin typeface=\"Calibri\" /><a:ea typeface=\"Calibri\" /><a:cs typeface=\"Calibri\" /></a:minorFont></a:fontScheme><a:fmtScheme name=\"ChatGPT\"><a:fillStyleLst><a:solidFill><a:schemeClr val=\"phClr\" /></a:solidFill><a:gradFill><a:gsLst><a:gs pos=\"0\"><a:schemeClr val=\"phClr\"><a:tint val=\"67000\" /><a:lumMod val=\"110000\" /><a:satMod val=\"105000\" /></a:schemeClr></a:gs><a:gs pos=\"50000\"><a:schemeClr val=\"phClr\"><a:tint val=\"73000\" /><a:lumMod val=\"105000\" /><a:satMod val=\"103000\" /></a:schemeClr></a:gs><a:gs pos=\"100000\"><a:schemeClr val=\"phClr\"><a:tint val=\"81000\" /><a:lumMod val=\"105000\" /><a:satMod val=\"109000\" /></a:schemeClr></a:gs></a:gsLst><a:lin ang=\"5400000\" scaled=\"0\" /></a:gradFill><a:gradFill><a:gsLst><a:gs pos=\"0\"><a:schemeClr val=\"phClr\"><a:tint val=\"94000\" /><a:lumMod val=\"102000\" /><a:satMod val=\"103000\" /></a:schemeClr></a:gs><a:gs pos=\"50000\"><a:schemeClr val=\"phClr\"><a:shade val=\"100000\" /><a:lumMod val=\"100000\" /><a:satMod val=\"110000\" /></a:schemeClr></a:gs><a:gs pos=\"100000\"><a:schemeClr val=\"phClr\"><a:shade val=\"78000\" /><a:lumMod val=\"99000\" /><a:satMod val=\"120000\" /></a:schemeClr></a:gs></a:gsLst><a:lin ang=\"5400000\" scaled=\"0\" /></a:gradFill></a:fillStyleLst><a:lnStyleLst><a:ln w=\"12700\"><a:solidFill><a:schemeClr val=\"phClr\" /></a:solidFill><a:prstDash val=\"solid\" /></a:ln><a:ln w=\"19050\"><a:solidFill><a:schemeClr val=\"phClr\" /></a:solidFill><a:prstDash val=\"solid\" /></a:ln><a:ln w=\"25400\"><a:solidFill><a:schemeClr val=\"phClr\" /></a:solidFill><a:prstDash val=\"solid\" /></a:ln></a:lnStyleLst><a:effectStyleLst><a:effectStyle><a:effectLst /></a:effectStyle><a:effectStyle><a:effectLst /></a:effectStyle><a:effectStyle><a:effectLst><a:outerShdw blurRad=\"57150\" dist=\"19050\" dir=\"5400000\"><a:srgbClr val=\"000000\"><a:alpha val=\"63000\" /></a:srgbClr></a:outerShdw></a:effectLst></a:effectStyle></a:effectStyleLst><a:bgFillStyleLst><a:solidFill><a:schemeClr val=\"phClr\" /></a:solidFill><a:solidFill><a:schemeClr val=\"phClr\"><a:tint val=\"95000\" /><a:satMod val=\"170000\" /></a:schemeClr></a:solidFill><a:gradFill><a:gsLst><a:gs pos=\"0\"><a:schemeClr val=\"phClr\"><a:tint val=\"93000\" /><a:shade val=\"98000\" /><a:lumMod val=\"102000\" /><a:satMod val=\"150000\" /></a:schemeClr></a:gs><a:gs pos=\"50000\"><a:schemeClr val=\"phClr\"><a:tint val=\"98000\" /><a:shade val=\"90000\" /><a:lumMod val=\"103000\" /><a:satMod val=\"130000\" /></a:schemeClr></a:gs><a:gs pos=\"100000\"><a:schemeClr val=\"phClr\"><a:shade val=\"63000\" /><a:satMod val=\"120000\" /></a:schemeClr></a:gs></a:gsLst><a:lin ang=\"5400000\" scaled=\"0\" /></a:gradFill></a:bgFillStyleLst></a:fmtScheme></a:themeElements></a:theme>","xl/sharedStrings.xml":"<?xml version=\"1.0\" encoding=\"utf-8\"?><x:sst xmlns:x=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" />","xl/worksheets/sheet1.xml":"<?xml version=\"1.0\" encoding=\"utf-8\"?><x:worksheet xmlns:x=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><x:sheetViews><x:sheetView workbookViewId=\"0\"><x:pane ySplit=\"1\" topLeftCell=\"A2\" activePane=\"bottomLeft\" state=\"frozen\" /></x:sheetView></x:sheetViews><x:sheetFormatPr defaultRowHeight=\"15\" /><x:cols><x:col min=\"1\" max=\"1\" width=\"46\" hidden=\"0\" customWidth=\"1\" /><x:col min=\"2\" max=\"2\" width=\"21\" hidden=\"0\" customWidth=\"1\" /><x:col min=\"3\" max=\"3\" width=\"29\" hidden=\"0\" customWidth=\"1\" /><x:col min=\"4\" max=\"4\" width=\"18\" hidden=\"0\" customWidth=\"1\" /><x:col min=\"5\" max=\"5\" width=\"17\" hidden=\"0\" customWidth=\"1\" /><x:col min=\"6\" max=\"6\" width=\"16\" hidden=\"0\" customWidth=\"1\" /><x:col min=\"7\" max=\"7\" width=\"18\" hidden=\"0\" customWidth=\"1\" /><x:col min=\"8\" max=\"8\" width=\"18\" hidden=\"0\" customWidth=\"1\" /><x:col min=\"9\" max=\"9\" width=\"18\" hidden=\"0\" customWidth=\"1\" /></x:cols><x:sheetData><x:row r=\"1\" ht=\"25\" customHeight=\"1\"><x:c r=\"A1\" s=\"11\" t=\"str\"><x:v>ID pinjaman</x:v></x:c><x:c r=\"B1\" s=\"11\" t=\"str\"><x:v>Username</x:v></x:c><x:c r=\"C1\" s=\"11\" t=\"str\"><x:v>Nama lengkap</x:v></x:c><x:c r=\"D1\" s=\"11\" t=\"str\"><x:v>Sisa awal</x:v></x:c><x:c r=\"E1\" s=\"11\" t=\"str\"><x:v>Pokok</x:v></x:c><x:c r=\"F1\" s=\"11\" t=\"str\"><x:v>Bunga</x:v></x:c><x:c r=\"G1\" s=\"11\" t=\"str\"><x:v>Total bayar</x:v></x:c><x:c r=\"H1\" s=\"11\" t=\"str\"><x:v>Sisa akhir</x:v></x:c><x:c r=\"I1\" s=\"11\" t=\"str\"><x:v>Bayar (YA)</x:v></x:c></x:row>ROWS66</x:sheetData><x:dataValidations count=\"1\"><x:dataValidation type=\"list\" sqref=\"I2:I201\"><x:formula1>\"YA,TIDAK\"</x:formula1></x:dataValidation></x:dataValidations><x:pageMargins left=\"0.7\" right=\"0.7\" top=\"0.75\" bottom=\"0.75\" header=\"0.3\" footer=\"0.3\" /><x:tableParts count=\"1\"><x:tablePart r:id=\"Rb102f2e5d77f47ac\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" /></x:tableParts></x:worksheet>","xl/tables/table1.xml":"<?xml version=\"1.0\" encoding=\"utf-8\"?><x:table id=\"1\" name=\"DaftarAngsuran\" displayName=\"DaftarAngsuran\" ref=\"A1:I201\" headerRowCount=\"1\" totalsRowCount=\"0\" totalsRowShown=\"0\" xmlns:x=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><x:tableColumns count=\"9\"><x:tableColumn id=\"1\" name=\"ID pinjaman\" /><x:tableColumn id=\"2\" name=\"Username\" /><x:tableColumn id=\"3\" name=\"Nama lengkap\" /><x:tableColumn id=\"4\" name=\"Sisa awal\" /><x:tableColumn id=\"5\" name=\"Pokok\" /><x:tableColumn id=\"6\" name=\"Bunga\" /><x:tableColumn id=\"7\" name=\"Total bayar\" /><x:tableColumn id=\"8\" name=\"Sisa akhir\" /><x:tableColumn id=\"9\" name=\"Bayar (YA)\" /></x:tableColumns><x:tableStyleInfo name=\"TableStyleLight9\" showFirstColumn=\"0\" showLastColumn=\"0\" showRowStripes=\"1\" showColumnStripes=\"0\" /></x:table>","_rels/.rels":"﻿<?xml version=\"1.0\" encoding=\"utf-8\"?><Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument\" Target=\"/xl/workbook.xml\" Id=\"R59d5d8b0dd4d42d6\" /></Relationships>","xl/_rels/workbook.xml.rels":"﻿<?xml version=\"1.0\" encoding=\"utf-8\"?><Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles\" Target=\"/xl/styles.xml\" Id=\"Rd8625e5cbac043b5\" /><Relationship Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme\" Target=\"/xl/theme/theme1.xml\" Id=\"R1a63e321f2d04a17\" /><Relationship Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/sharedStrings\" Target=\"/xl/sharedStrings.xml\" Id=\"R7c40289ab6ba4574\" /><Relationship Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"/xl/worksheets/sheet1.xml\" Id=\"R24995c015efc424c\" /></Relationships>","xl/worksheets/_rels/sheet1.xml.rels":"﻿<?xml version=\"1.0\" encoding=\"utf-8\"?><Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/table\" Target=\"/xl/tables/table1.xml\" Id=\"Rb102f2e5d77f47ac\" /></Relationships>","[Content_Types].xml":"﻿<?xml version=\"1.0\" encoding=\"utf-8\"?><Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml\" /><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\" /><Override PartName=\"/xl/styles.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml\" /><Override PartName=\"/xl/theme/theme1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.theme+xml\" /><Override PartName=\"/xl/sharedStrings.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml\" /><Override PartName=\"/xl/worksheets/sheet1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml\" /><Override PartName=\"/xl/tables/table1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.table+xml\" /></Types>"};
- if(joint)for(const k in parts)parts[k]=parts[k].replaceAll('Total bayar','Setoran (Rp)').replaceAll('Angsuran','Gabungan');
  const eligible=records.filter(r=>!r.blocked),end=Math.max(201,eligible.length+1);
+ if(joint){
+  for(const k in parts)parts[k]=parts[k].replaceAll('Total bayar','Setoran (Rp)').replaceAll('Angsuran','Gabungan').replaceAll('Pokok','Pokok pertama').replaceAll('Bunga','Bunga pertama').replaceAll('Sisa akhir','Sisa setelah 1').replaceAll('Bayar (YA)','Biasa (YA)');
+  const sheet='xl/worksheets/sheet1.xml',table='xl/tables/table1.xml';
+  parts[sheet]=parts[sheet].replace('</x:cols>','<x:col min="10" max="10" width="24" customWidth="1"/><x:col min="11" max="11" width="48" customWidth="1"/></x:cols>').replace('</x:row>','<x:c r="J1" s="11" t="str"><x:v>Bulan dibayar</x:v></x:c><x:c r="K1" s="11" t="str"><x:v>Periode tersedia</x:v></x:c></x:row>').replace('dataValidations count="1"','dataValidations count="2"').replace('</x:dataValidations>','<x:dataValidation type="whole" operator="between" allowBlank="1" showErrorMessage="1" sqref="J2:J'+end+'"><x:formula1>0</x:formula1><x:formula2>1200</x:formula2></x:dataValidation></x:dataValidations>');
+  parts[table]=parts[table].replaceAll('I201','K'+end).replace('tableColumns count="9"','tableColumns count="11"').replace('</x:tableColumns>','<x:tableColumn id="10" name="Bulan dibayar"/><x:tableColumn id="11" name="Periode tersedia"/></x:tableColumns>');
+ }
+
  const rows=Array.from({length:end-1},(_,i)=>{
    const values=eligible[i]?.q||[],n=i+2;
-   return '<x:row r="'+n+'">'+Array.from('ABCDEFGHI',(col,j)=>{
-     const prefix='<x:c r="'+col+n+'" s="'+(j<3?5:j===8?7:6)+'"',v=values[j];
-     return prefix+(v==null?' />':j<3?' t="inlineStr"><x:is><x:t>'+esc(v)+'</x:t></x:is></x:c>':'><x:v>'+v+'</x:v></x:c>');
+   return '<x:row r="'+n+'">'+Array.from(joint?'ABCDEFGHIJK':'ABCDEFGHI',(col,j)=>{
+     const prefix='<x:c r="'+col+n+'" s="'+(j<3||j===10?5:j===8?7:6)+'"',v=values[j];
+     return prefix+(v==null?' />':j<3||j===10?' t="inlineStr"><x:is><x:t>'+esc(v)+'</x:t></x:is></x:c>':'><x:v>'+v+'</x:v></x:c>');
    }).join('')+'</x:row>';
  }).join('');
  for(const path of ['xl/worksheets/sheet1.xml','xl/tables/table1.xml'])parts[path]=parts[path].replaceAll('I201','I'+end).replace('ROWS66',()=>rows);
@@ -1782,34 +1788,53 @@ function gap67(p){
  const [y,m,d]=last.slice(0,10).split('-').map(Number),due=new Date(Date.UTC(y,m+2,Math.min(d,new Date(Date.UTC(y,m+3,0)).getUTCDate())));
  return Date.now()+25200000>=due.getTime()?'<strong class="late67">Perlu ditinjau · ≥ 3 bulan tanpa pembayaran sejak '+esc(last.slice(0,10))+'</strong>':'';
 }
+function allowed69(a,n){
+ return Number.isInteger(n)&&n>0&&n<=a.dates.length&&(n===a.dates.length||n*a.step<a.balance);
+}
+function periods69(p,blocked){
+ const a=p.ar;
+ if(blocked)return '<div class="due68">'+esc(p.id.slice(0,12))+' · '+(a.dates.length?'Periksa pengajuan atau akun':'Periode jatuh tempo sudah dibayar')+'</div>';
+ return `<div class="due68"><b>Tunggakan · ${esc(p.id.slice(0,12))}</b> · ${a.dates.length} periode sejak ${date68(a.dates[0])}
+ <select aria-label="Bulan dibayar ${esc(p.id)}" style="display:block;width:100%;margin:6px 0;padding:8px;background:white;border:1px solid #bca277;border-radius:8px">
+ <option value="">Tidak dibayar</option>${a.dates.map((d,j)=>allowed69(a,j+1)?`<option value="${j+1}">${j+1} bulan · sampai ${date68(d)}</option>`:'').join('')}</select>
+ <span></span>${gap67(p)}</div>`;
+}
 function open67(){
  if(!['UTAMA','PENDAMPING'].includes(SESSION?.peran))return;
  const box=el('collect66'),revisi=STATE.revisi,today=new Date(Date.now()+25200000).toISOString().slice(0,10);
  box.setAttribute('aria-label','Transaksi gabungan');
  const groups=STATE.nasabah.filter(a=>a.aktif&&!a.arsip).sort((a,b)=>a.namaLengkap.localeCompare(b.namaLengkap,'id')).map(a=>({
  a,tabs:activeTabs().filter(t=>t.owner===a.username),
- loans:STATE.pinjaman.filter(p=>p.owner===a.username&&p.status==='AKTIF').map(p=>({p,q:quote66(p),blocked:!!p.ar||!p.enabled||STATE.pengajuan.some(x=>x.loan===p.id&&x.status==='MENUNGGU')}))
+ loans:STATE.pinjaman.filter(p=>p.owner===a.username&&p.status==='AKTIF').map(p=>({p,q:quote66(p),blocked:p.ar?.dates.length===0||!p.enabled||STATE.pengajuan.some(x=>x.loan===p.id&&x.status==='MENUNGGU')}))
  }));
  box.innerHTML=`<header><h2>Transaksi gabungan</h2><button id="exit66">Tutup</button></header>
  <div class="tools66"><label>Tanggal<input id="date66" type="date" min="2000-01-01" max="${today}" value="${today}" required></label><button id="template67">Unduh template Excel</button><button id="import67">Impor Excel</button><input hidden type="file" accept=".xlsx" id="file67"></div>
- <p>Isi setoran sekali per warga (Excel G), centang angsuran yang diterima (I = YA). Kosongkan yang tidak dibayar. Angsuran diproses sebelum setoran. Simpan berkas secara pribadi.</p>
- <div class="tools66"><input style="flex:1" id="search67" type="search" placeholder="Cari nasabah"><label><input type="checkbox" id="only67"> Terisi saja</label><label><input type="checkbox" id="late67"> ≥ 3 bulan</label></div>
+ <p>Excel · G untuk setoran sekali per warga, I = YA untuk angsuran biasa, J untuk jumlah bulan tunggakan sesuai K. E, F, H hanya untuk periode pertama. Total dihitung saat impor. Kosongkan yang tidak dibayar. Angsuran diproses sebelum setoran.</p>
+ <div class="tools66"><input style="flex:1" id="search67" type="search" placeholder="Cari nasabah"><label><input type="checkbox" id="only67"> Terisi saja</label><label><input type="checkbox" id="late67"> ≥ 3 bulan</label><label><input type="checkbox" id="due69"> Tunggakan</label></div>
  <div id="note66" role="status"></div><div id="list66"></div>
  <footer><div><small id="parts66"></small><strong id="sum66"></strong></div><button id="save66">Simpan sekaligus</button></footer>`;
  const list=el('list66'),date=el('date66'),file=el('file67'),save=el('save66'),note=el('note66');
  list.innerHTML=groups.map(({a,tabs,loans})=>`<section class="grp67"><div><b>${esc(a.namaLengkap)} · @${esc(a.username)}</b>
  <input type="text" aria-label="Setoran ${esc(a.username)}" placeholder="Setoran Rp" inputmode="numeric" maxlength="15">
  ${tabs.length>1?`<select><option value="">Pilih rekening</option>${tabs.map(t=>`<option value="${esc(t.id)}">${esc(t.id)} · ${rp(t.totalTabungan)}</option>`).join('')}</select>`:''}</div>
- ${loans.map(({p,q,blocked})=>`<label><input type="checkbox" ${blocked?'disabled':''}> <b>Bayar ${rp(q[6])}</b> · ${esc(p.id.slice(0,12))} ${p.ar?'· Lihat periode di menu Pinjaman':blocked?'· Periksa pengajuan atau akun':''}
+ ${loans.map(({p,q,blocked})=>p.ar?periods69(p,blocked):`<label><input type="checkbox" ${blocked?'disabled':''}> <b>Bayar ${rp(q[6])}</b> · ${esc(p.id.slice(0,12))} ${p.ar?'· Lihat periode di menu Pinjaman':blocked?'· Periksa pengajuan atau akun':''}
  <small>Pokok ${rp(q[4])} + bunga ${rp(q[5])} · Sisa ${rp(q[3])} → ${rp(q[7])}</small>${gap67(p)}</label>`).join('')}<output></output></section>`).join('')||'Belum ada nasabah aktif.';
  const lines=[];
  groups.forEach((g,i)=>{
-  g.node=list.children[i];g.field=g.node.querySelector('input');g.sel=g.node.querySelector('select');
-  g.loans.forEach((l,j)=>l.check=g.node.querySelectorAll('input[type=checkbox]')[j]);
+  g.node=list.children[i];g.field=g.node.querySelector('input');g.sel=g.node.querySelector('div:first-child > select');
+  g.loans.forEach((l,j)=>{
+    const card=g.node.children[j+1];
+    if(l.p.ar)l.period=card.querySelector('select');
+    else l.check=card.querySelector('input');
+  });
   const valid=g.loans.filter(l=>!l.blocked);
   for(const l of valid.length?valid:[null]){
     const q=l?[...l.q]:['-',g.a.username,g.a.namaLengkap,null,null,null,null,null];
-    q[2]=g.a.namaLengkap;q[6]=null;lines.push({g,l,q});
+    q[2]=g.a.namaLengkap;q[6]=null;
+    const a=l?.p.ar;
+    if(a)q[5]=a.fees[0];
+    q.push(null,null,a?a.dates.length+' bulan · '+date68(a.dates[0])+' – '+date68(a.dates.at(-1)):l?'Angsuran biasa · isi I':'Setoran saja');
+    lines.push({g,l,q});
   }
  });
  let busy=false;
@@ -1823,17 +1848,26 @@ function open67(){
     tab+=n;setor.push({nasabah:a.username,nama:a.namaLengkap,idPenabung:id,nominal:n});
     if(id&&STATE.riwayat.some(r=>!r.batal&&r.tab65===id&&r.nominal===n&&r.tanggal.slice(0,10)===date.value))dup.push(a.username);
    }
-   for(const {check,p,q} of g.loans)if(check.checked){
+   for(const {check,period,p,q} of g.loans){
+    if(period){
+     const months=Number(period.value),ar=p.ar,v=calc68(ar,months),until=ar.dates[months-1];
+     period.nextElementSibling.textContent=months?'Pokok '+rp(v.principal)+' + bunga '+rp(v.interest)+' = '+rp(v.total)+' · Sisa pokok '+rp(v.left)+' · '+(ar.dates.length-months)+' periode tersisa':'Sisa pokok '+rp(ar.balance);
+     if(!months)continue;
+     if(!allowed69(ar,months)||date.value<until||date.value<ar.last)err='Periksa tanggal dan periode pembayaran';
+     bayar.push({idPinjaman:p.id,owner:a.username,nama:a.namaLengkap,sisa:ar.balance,bayarPokok:v.principal,bunga:v.interest,periods:months,from:ar.dates[0],until});
+     principal+=v.principal;fee+=v.interest;sum+=v.total;continue;
+    }
+    if(!check?.checked)continue;
     if(date.value<String(p.tanggalCair).slice(0,10)&&p.tanggalCair)err='Tanggal sebelum pencairan';
     if(STATE.riwayat.some(r=>!r.batal&&r.idPinjaman===p.id&&['ANGSURAN','PELUNASAN'].includes(r.jenis)&&r.tanggal.slice(0,7)===date.value.slice(0,7)))again.push(a.username);
     bayar.push({idPinjaman:p.id,owner:a.username,nama:a.namaLengkap,sisa:q[3],bayarPokok:q[4],bunga:q[5]});
     principal+=q[4];fee+=q[5];sum+=q[6];
    }
    invalid||=!!err;node.querySelector('output').textContent=err||(sum?'Diterima '+rp(sum):'');
-   node.hidden=!err&&((el('only67').checked&&!sum)||(el('late67').checked&&!node.querySelector('.late67'))||!(a.namaLengkap+' @'+a.username).toLowerCase().includes(el('search67').value.trim().toLowerCase()));
+   node.hidden=!err&&((el('due69').checked&&!g.loans.some(l=>l.period))||(el('only67').checked&&!sum)||(el('late67').checked&&!node.querySelector('.late67'))||!(a.namaLengkap+' @'+a.username).toLowerCase().includes(el('search67').value.trim().toLowerCase()));
   }
   const total=tab+principal+fee;
-  el('parts66').textContent=setor.length+' setoran '+rp(tab)+' · '+bayar.length+' angsuran · Pokok '+rp(principal)+' · Bunga '+rp(fee);
+  el('parts66').textContent=setor.length+' setoran '+rp(tab)+' · '+bayar.length+' pinjaman · '+bayar.reduce((s,x)=>s+(x.periods||0),0)+' bulan tunggakan · Pokok '+rp(principal)+' · Bunga '+rp(fee);
   el('sum66').textContent=invalid?'Periksa isian':setor.length>200||bayar.length>200?'Maksimal 200 per jenis':'Total semua '+rp(total);
   save.disabled=busy||invalid||!total||!date.validity.valid||setor.length>200||bayar.length>200;
   return {setor,bayar,total,dup,again};
@@ -1847,13 +1881,19 @@ function open67(){
   if(!file.files.length)return;
   busy=true;box.inert=true;update();
   try{
-   const rows=await readMembers61(file.files[0],'joint'),seen=new Set(),tabs=new Map(),paid=new Set();
+   const rows=await readMembers61(file.files[0],'joint'),seen=new Set(),tabs=new Map(),paid=new Map();
    for(const [i,row] of rows){
     const line=lines.find(x=>x.q[0]===row[0]&&x.q[1]===row[1]),flag=row[8].toUpperCase();
-    if(!line||seen.has(line)||line.q.some((v,k)=>k!==6&&String(v??'')!==row[k]))throw Error('Baris '+i+' ganda atau berubah. Unduh template baru.');
+    if(!line||seen.has(line)||line.q.some((v,k)=>![6,8,9].includes(k)&&String(v??'')!==row[k]))throw Error('Baris '+i+' ganda atau berubah. Unduh template baru.');
     seen.add(line);
     if(!['','YA','TIDAK'].includes(flag)||(!line.l&&flag==='YA'))throw Error('Periksa I'+i);
-    if(flag==='YA')paid.add(line.l);
+    const months=Number(row[9]),ar=line.l?.p.ar;
+    if(row[9]&&!/^\d{1,4}$/.test(row[9]))throw Error('Jumlah bulan tidak valid di J'+i);
+    if(ar&&flag==='YA')throw Error('Kosongkan I'+i+' dan isi jumlah bulan di J'+i);
+    if(months){
+     if(!ar||flag||!allowed69(ar,months)||ar.dates[months-1]>date.value||ar.last>date.value)throw Error('Periksa tanggal, kolom I dan jumlah bulan di J'+i);
+     paid.set(line.l,months);
+    }else if(flag==='YA')paid.set(line.l,1);
     if(row[6]&&!/^\d{1,12}$/.test(row[6]))throw Error('Periksa nominal G'+i);
     if(Number(row[6])){
      if(tabs.has(line.g))throw Error('Setoran ganda baris '+i);
@@ -1861,9 +1901,9 @@ function open67(){
     }
    }
    if(!tabs.size&&!paid.size)throw Error('Tidak ada transaksi.');
-   if((groups.some(g=>g.field.value||g.loans.some(l=>l.check.checked)))&&!confirm('Ganti isian dengan data Excel?'))return;
-   for(const g of groups){g.field.value=tabs.get(g)||'';if(g.sel)g.sel.value='';for(const l of g.loans)l.check.checked=paid.has(l)}
-   el('only67').checked=true;el('late67').checked=false;el('search67').value='';list.scrollTop=0;note.textContent='Periksa tanggal, rekening dan total sebelum menyimpan.';
+   if((groups.some(g=>g.field.value||g.loans.some(l=>l.check?.checked||l.period?.value)))&&!confirm('Ganti isian dengan data Excel?'))return;
+   for(const g of groups){g.field.value=tabs.get(g)||'';if(g.sel)g.sel.value='';for(const l of g.loans){if(l.period)l.period.value=String(paid.get(l)||'');if(l.check)l.check.checked=paid.has(l)}}
+   el('due69').checked=false;el('only67').checked=true;el('late67').checked=false;el('search67').value='';list.scrollTop=0;note.textContent='Periksa tanggal, rekening dan total sebelum menyimpan.';
   }catch(e){note.textContent=e.message}
   finally{file.value='';box.inert=false;busy=false;update()}
  };
@@ -1871,6 +1911,7 @@ function open67(){
   const {setor,bayar,total,dup,again}=update();if(save.disabled)return;
   if(dup.length&&!confirm('Setoran sama sudah ada untuk '+dup.join(', ')+'. Catat lagi?'))return;
   if(again.length&&!confirm('Sudah membayar bulan ini: '+again.join(', ')+'. Bunga akan dikenakan lagi. Lanjut?'))return;
+  if(bayar.some(x=>x.periods)&&!confirm('Periode tertua dibayar lebih dahulu. Pastikan pokok dan bunga sesuai kesepakatan RT serta uang sudah diterima. Lanjutkan?'))return;
   if(!confirm('Simpan transaksi '+date.value+' · '+el('parts66').textContent+'\nTotal termasuk baris tersembunyi '+rp(total)+'?'))return;
   busy=true;save.disabled=true;box.close();
   const res=await kirimAksi({action:'gabungan67',revisi,tanggal:date.value,setor,bayar,repeatTab:!!dup.length,repeatLoan:!!again.length},'Menyimpan transaksi gabungan…');
@@ -1999,7 +2040,7 @@ function open66(){
  update();box.showModal();
 }
 async function readMembers61(file,deposit=false){
-  const loan=deposit==='loan'||deposit==='joint',letters=loan?'ABCDEFGHI':'ABCD';
+  const loan=deposit==='loan'||deposit==='joint',letters=deposit==='joint'?'ABCDEFGHIJK':loan?'ABCDEFGHI':'ABCD';
   if(!file||file.size>2000000||!file.name.toLowerCase().endsWith('.xlsx'))throw Error('Pilih file .xlsx maksimal 2 MB.');
   const bytes=new Uint8Array(await file.arrayBuffer()),view=new DataView(bytes.buffer);
   const u16=i=>view.getUint16(i,true),u32=i=>view.getUint32(i,true),decoder=new TextDecoder();
@@ -2043,13 +2084,17 @@ async function readMembers61(file,deposit=false){
     const val=type==='s'?strings[Number(raw)]:type==='inlineStr'?cell.querySelector('is')?.textContent:raw;
     if(val==null)throw Error('Periksa sel '+ref);
     if(!val.trim())continue;
-    const m=/^([A-I])([1-9]\d*)$/.exec(ref);
+    const m=/^([A-K])([1-9]\d*)$/.exec(ref);
     if(!m||!letters.includes(m[1]))throw Error('Kolom tidak sesuai. Periksa '+ref);
-    const numeric=loan?'DEFGH'.includes(m[1]):deposit&&m[1]==='D';
+    const numeric=loan?'DEFGHJ'.includes(m[1]):deposit&&m[1]==='D';
     if(numeric&&(!type||type==='n')&&!/^[0-9]+$/.test(val))throw Error('Masukkan bilangan bulat di '+ref);
     if(!(numeric&&(!type||type==='n'))&&!['inlineStr','s','str'].includes(type))throw Error('Jadikan sel '+ref+' berformat Teks lalu ketik ulang agar angka nol di depan terjaga.');
     const line=Number(m[2]),row=rows.get(line)||Array(letters.length).fill('');
     row[letters.indexOf(m[1])]=val.trim();rows.set(line,row);
+  }
+  if(deposit==='joint'){
+    if(rows.get(1)?.join('|').toLowerCase()!=='id pinjaman|username|nama lengkap|sisa awal|pokok pertama|bunga pertama|setoran (rp)|sisa setelah 1|biasa (ya)|bulan dibayar|periode tersedia')throw Error('Unduh ulang template Gabungan V6.9.');
+    rows.delete(1);return rows;
   }
   if(loan){
     if(rows.get(1)?.join('|').toLowerCase()!==('id pinjaman|username|nama lengkap|sisa awal|pokok|bunga|'+(deposit==='joint'?'setoran (rp)':'total bayar')+'|sisa akhir|bayar (ya)'))throw Error('Gunakan template angsuran kolektif.');
