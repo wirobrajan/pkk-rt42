@@ -154,7 +154,7 @@ body:not(.staff):not(.member62) main>#welcome64{display:flex!important}body.memb
 }
 </style>
 
-</head>
+<style>.due68{padding:10px 12px;margin:7px 0;border-left:3px solid #b87315;background:#fff7e8;color:#673e09;font-size:13px;line-height:1.6;break-inside:avoid}#work{max-height:92dvh;overflow:auto}#rows68 td{padding:5px 2px;border-bottom:1px solid #ddd}</style></head>
 <body class="bg-slate-100 text-slate-800 min-h-screen">
 
   <!-- LOADING OVERLAY -->
@@ -1107,8 +1107,8 @@ body:not(.staff):not(.member62) main>#welcome64{display:flex!important}body.memb
               <div class="text-xs text-slate-600 mt-0.5">Sumber: ${detailSumber}</div>
             </div>
             <div class="flex flex-wrap gap-1.5">
-              <button onclick="salinWA('${esc(p.id)}')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-medium">Salin Info WA</button>
-              ${isAdmin && p.enabled && p.status === 'AKTIF' ? `
+              ${p.ar?(isAdmin&&p.enabled&&p.ar.dates.length?`<button class="ubah" onclick="pay68(${STATE.pinjaman.indexOf(p)})">Bayar tunggakan</button>`:''): `<button onclick="salinWA('${esc(p.id)}')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-medium">Salin Info WA</button>`}
+              ${isAdmin && !p.ar && p.enabled && p.status === 'AKTIF' ? `
                 <button onclick="bukaModalTopUp('${esc(p.id)}')" class="px-2.5 py-1 rounded-lg bg-blue-100 hover:bg-blue-200 text-blue-800 text-xs font-semibold">+ Top-Up</button>
                 <button onclick="bukaModalBayar('${esc(p.id)}')" class="px-2.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold">Bayar Angsuran</button>
               ` : ''}
@@ -1121,8 +1121,8 @@ body:not(.staff):not(.member62) main>#welcome64{display:flex!important}body.memb
               <div class="font-bold text-sm text-slate-900">${rp(p.sisaPokok)}</div>
               <div class="text-slate-400">Basis Bunga: ${rp(p.basisBunga)}</div>
             </div>
-            <div>
-              <div class="text-slate-400">Kewajiban Bulan Ini</div>
+            <div class="${p.ar?'col-span-2':''}">
+              ${p.ar?info68(p):`<div class="text-slate-400">Kewajiban Bulan Ini</div>
               <div class="font-bold text-sm text-emerald-700">${p.status === 'AKTIF' ? rp(pokokBlnIni + bungaSkrg) : 'Lunas'}</div>
               <div class="text-slate-500">${p.status === 'AKTIF' ? `Pokok ${rp(pokokBlnIni)} + Bunga ${rp(bungaSkrg)}` : '-'}</div>
             </div>
@@ -1135,7 +1135,7 @@ body:not(.staff):not(.member62) main>#welcome64{display:flex!important}body.memb
               <div class="text-slate-400">Estimasi Sisa Pelunasan</div>
               <div class="font-bold text-slate-800">${p.status === 'AKTIF' ? est.bulan + ' bulan lagi' : 'Selesai'}</div>
               <div class="text-slate-500">${p.status === 'AKTIF' ? 'Sisa total: ' + rp(est.totalBayar) : 'Total bunga masuk: ' + rp(p.totalBungaBayar)}</div>
-            </div>
+            `}</div>
           </div>
         </div>
       `;
@@ -1567,7 +1567,7 @@ function portalView(){
     <p>${esc(p.id)} • ${esc(p.status)} · Cair ${esc(p.tanggalCair)}</p>${gap67(p)}<b>Sisa pokok ${rp(p.sisaPokok)}</b>
     <p>Pokok awal ${rp(p.pokokAwal)} · Cicilan pokok ${rp(p.cicilanBulanan)} · Tenor ${p.tenorBulan} bulan</p>
     <p>Bunga ${p.bungaPersen}% per bulan (${esc(p.skemaBunga)}) · Sudah dibayar ${rp(p.totalBungaBayar)} bunga</p>
-    ${p.status==='AKTIF'?`<p>Pelunasan termasuk bunga <b>${rp(p.pelunasan)}</b></p>
+    ${p.ar?info68(p):p.status==='AKTIF'?`<p>Pelunasan termasuk bunga <b>${rp(p.pelunasan)}</b></p>
     <button onclick="applyLoan('TAMBAH',${STATE.pinjaman.indexOf(p)})">Tambah pinjaman</button>
     <button onclick="applyLoan('LUNASI',${STATE.pinjaman.indexOf(p)})">Ajukan pelunasan</button>`:''}<hr>`).join('')||'Belum ada kontrak tertaut.'}</article>
     <article><h2>Pengajuan saya</h2>${(STATE.pengajuan||[]).map((q,i)=>`<p>${esc(q.id)} · ${summaryRequest(q)} · <b>${esc(q.status)}</b>
@@ -1733,6 +1733,48 @@ function template66(records,joint=false){
  const a=document.createElement('a'),url=URL.createObjectURL(zip65(parts));
  a.download=(joint?'Gabungan-RT42-':'Angsuran-RT42-')+el('date66').value+'.xlsx';a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
+function calc68(a,n=a.dates.length,full=false){
+ const principal=full?a.balance:Math.min(a.balance,a.step*n),interest=a.fees.slice(0,n).reduce((s,v)=>s+v,0);
+ return {principal,interest,total:principal+interest,left:a.balance-principal};
+}
+function date68(d){return d.split('-').reverse().join('/')}
+function info68(p){
+ const a=p.ar,n=a.dates.length,v=calc68(a);
+ return n?`<div class="due68"><b>${n} periode jatuh tempo · ${rp(v.total)}</b><br>${date68(a.dates[0])} – ${date68(a.dates[n-1])}<br>Pokok ${rp(v.principal)} + bunga ${rp(v.interest)} · Sisa setelah bayar ${rp(v.left)}<br><small>Pelunasan seluruh pinjaman ${rp(a.balance+v.interest)}. Periksa periode bersama bendahara.</small></div>`:`<div class="due68">Periode jatuh tempo sudah dibayar pada ${date68(a.last)}. Sisa pokok ${rp(a.balance)}.</div>`;
+}
+function pay68(i){
+ const p=STATE.pinjaman[i],a=p.ar,count=a.dates.length,revisi=STATE.revisi;
+ if(STATE.pengajuan.some(q=>q.loan===p.id&&q.status==='MENUNGGU'))return alert('Selesaikan pengajuan pinjaman ini dahulu.');
+ const choices=a.dates.map((date,j)=>j+1<count&&(j+1)*a.step>=a.balance?'':`<option value="${j+1}">${j+1} periode sampai ${date68(date)}</option>`).join('');
+ work('Bayar tunggakan',`<b>${esc(p.peminjam)} · @${esc(p.owner)}</b><p>${esc(p.id)}</p>
+ <p>Sisa pokok ${rp(a.balance)} · ${p.bungaPersen}% per bulan (${esc(p.skemaBunga)})</p>
+ <p>Periode dihitung bulanan sejak ${date68(a.anchor)}. Cocokkan dengan buku warga. Pembayaran dimulai dari periode tertua, tanpa denda atau bunga berbunga.</p>
+ <label>Yang dibayar<select name="periods" id="period68">${choices}${calc68(a).left?'<option value="full">Lunasi seluruh pinjaman</option>':''}</select></label>
+ <div style="max-height:24vh;overflow:auto"><table style="width:100%;font-size:13px;text-align:right"><thead><tr><th>Jatuh tempo</th><th>Pokok</th><th>Bunga</th></tr></thead><tbody id="rows68"></tbody></table></div>
+ <div id="sum68" class="due68" aria-live="polite"></div>
+ <label><input type="checkbox" required style="width:auto"> Periode dan bunga sesuai kesepakatan RT. Uang sudah diterima.</label>`,'Simpan pembayaran',()=>{
+  const {n,full,v}=read();
+  if(!confirm('Catat '+rp(v.total)+' untuk '+p.peminjam+' sampai '+date68(a.dates[n-1])+'?'))return;
+  return {action:'bayarAngsuran',idPinjaman:p.id,bayarPokok:v.principal,periods:n,full,interest:v.interest,until:a.dates[n-1],revisi};
+ });
+ const sel=el('period68');
+ function read(){
+  const full=sel.value==='full',n=full?count:Number(sel.value),v=calc68(a,n,full);
+  return {n,full,v};
+ }
+ function render(){
+  const {n,v}=read();
+  let left=v.principal;
+  el('rows68').innerHTML=a.dates.slice(0,n).map((date,j)=>{
+   const x=j===n-1?left:Math.min(left,a.step);left-=x;
+   return `<tr><td>${date68(date)}</td><td>${rp(x)}</td><td>${rp(a.fees[j])}</td></tr>`
+  }).join('');
+  el('sum68').innerHTML=`Pokok ${rp(v.principal)} + bunga ${rp(v.interest)}<br><b>Total diterima ${rp(v.total)}</b><br>Sisa pokok ${rp(v.left)} · ${count-n} periode belum dibayar`;
+  el('work').querySelector('input[type=checkbox]').checked=false;
+ }
+ sel.onchange=render;render();
+}
+
 function gap67(p){
  if(p.status!=='AKTIF')return '';
  const last=[p.tanggalCair,...STATE.riwayat.filter(r=>!r.batal&&r.idPinjaman===p.id&&['PELUNASAN','ANGSURAN'].includes(r.jenis)).map(r=>r.tanggal)].filter(d=>/^\d{4}-\d\d-\d\d/.test(d)).sort().pop();
@@ -1746,7 +1788,7 @@ function open67(){
  box.setAttribute('aria-label','Transaksi gabungan');
  const groups=STATE.nasabah.filter(a=>a.aktif&&!a.arsip).sort((a,b)=>a.namaLengkap.localeCompare(b.namaLengkap,'id')).map(a=>({
  a,tabs:activeTabs().filter(t=>t.owner===a.username),
- loans:STATE.pinjaman.filter(p=>p.owner===a.username&&p.status==='AKTIF').map(p=>({p,q:quote66(p),blocked:!p.enabled||STATE.pengajuan.some(x=>x.loan===p.id&&x.status==='MENUNGGU')}))
+ loans:STATE.pinjaman.filter(p=>p.owner===a.username&&p.status==='AKTIF').map(p=>({p,q:quote66(p),blocked:!!p.ar||!p.enabled||STATE.pengajuan.some(x=>x.loan===p.id&&x.status==='MENUNGGU')}))
  }));
  box.innerHTML=`<header><h2>Transaksi gabungan</h2><button id="exit66">Tutup</button></header>
  <div class="tools66"><label>Tanggal<input id="date66" type="date" min="2000-01-01" max="${today}" value="${today}" required></label><button id="template67">Unduh template Excel</button><button id="import67">Impor Excel</button><input hidden type="file" accept=".xlsx" id="file67"></div>
@@ -1758,7 +1800,7 @@ function open67(){
  list.innerHTML=groups.map(({a,tabs,loans})=>`<section class="grp67"><div><b>${esc(a.namaLengkap)} · @${esc(a.username)}</b>
  <input type="text" aria-label="Setoran ${esc(a.username)}" placeholder="Setoran Rp" inputmode="numeric" maxlength="15">
  ${tabs.length>1?`<select><option value="">Pilih rekening</option>${tabs.map(t=>`<option value="${esc(t.id)}">${esc(t.id)} · ${rp(t.totalTabungan)}</option>`).join('')}</select>`:''}</div>
- ${loans.map(({p,q,blocked})=>`<label><input type="checkbox" ${blocked?'disabled':''}> <b>Bayar ${rp(q[6])}</b> · ${esc(p.id.slice(0,12))} ${blocked?'· Periksa pengajuan atau akun':''}
+ ${loans.map(({p,q,blocked})=>`<label><input type="checkbox" ${blocked?'disabled':''}> <b>Bayar ${rp(q[6])}</b> · ${esc(p.id.slice(0,12))} ${p.ar?'· Lihat periode di menu Pinjaman':blocked?'· Periksa pengajuan atau akun':''}
  <small>Pokok ${rp(q[4])} + bunga ${rp(q[5])} · Sisa ${rp(q[3])} → ${rp(q[7])}</small>${gap67(p)}</label>`).join('')}<output></output></section>`).join('')||'Belum ada nasabah aktif.';
  const lines=[];
  groups.forEach((g,i)=>{
@@ -1852,7 +1894,7 @@ function report67(s){
  const q=quote66(p);
  return `<div class="loan67"><b>${esc(short(p.id))} · ${esc(p.status)}</b> · Cair ${esc(fmt(p.tanggalCair))} · ${Number(p.tenorBulan)} bulan · ${Number(p.bungaPersen)}% ${esc(p.skemaBunga)} / bulan<br>
  Pokok awal ${money(p.pokokAwal)} · Bunga terbayar ${money(p.totalBungaBayar)} · <b>Sisa pokok ${money(p.sisaPokok)}</b>
- ${p.status==='AKTIF'?`<br>Pokok ${money(q[4])} + bunga ${money(q[5])} = <b>Angsuran ${money(q[6])}</b> · Pelunasan ${money(p.pelunasan)}${gap67(p)}`:''}</div>`
+ ${p.ar?info68(p):p.status==='AKTIF'?`<br>Pokok ${money(q[4])} + bunga ${money(q[5])} = <b>Angsuran ${money(q[6])}</b> · Pelunasan ${money(p.pelunasan)}${gap67(p)}`:''}</div>`
  }).join('')||'Tidak ada pinjaman.'}
  ${table('03   Riwayat transaksi',['Tanggal','Transaksi','Referensi','Nominal'],STATE.riwayat.map(r=>[fmt(r.tanggal),r.jenis.replaceAll('_',' ')+(r.batal?' (batal)':''),short(r.idPinjaman&&r.idPinjaman!=='-'?r.idPinjaman:r.idTransaksi),money(r.nominal)]))}
  <small>Nominal angsuran termasuk bunga. Riwayat setoran dan penarikan dimulai sejak jurnal baru digunakan.</small>
@@ -1867,7 +1909,7 @@ function open66(){
  if(!['UTAMA','PENDAMPING'].includes(SESSION?.peran))return;
  const box=el('collect66'),revisi=STATE.revisi,today=new Date(Date.now()+25200000).toISOString().slice(0,10);
  const records=STATE.pinjaman.filter(p=>p.status==='AKTIF').sort((a,b)=>a.peminjam.localeCompare(b.peminjam,'id')||a.id.localeCompare(b.id)).map(p=>{
-   const blocked=!p.owner||!p.enabled?'Periksa pemilik atau status akun':STATE.pengajuan.some(x=>x.loan===p.id&&x.status==='MENUNGGU')?'Selesaikan pengajuan dahulu':'';
+   const blocked=p.ar?'Lihat periode di menu Pinjaman':!p.owner||!p.enabled?'Periksa pemilik atau status akun':STATE.pengajuan.some(x=>x.loan===p.id&&x.status==='MENUNGGU')?'Selesaikan pengajuan dahulu':'';
    const dates=STATE.riwayat.filter(x=>x.idPinjaman===p.id&&!x.batal&&['ANGSURAN','PELUNASAN'].includes(x.jenis)).map(x=>x.tanggal.slice(0,10));
    return {p,q:quote66(p),blocked,dates};
  }).sort((a,b)=>Number(!!a.blocked)-Number(!!b.blocked));
@@ -2174,6 +2216,7 @@ function decide(i){
 let draft;
 function correct(i,remove){
   const r=STATE.riwayat[i],b=r.edit;
+  if(b.arrears&&!remove)return alert('Untuk memperbaiki periode, batalkan transaksi lalu masukkan kembali.');
   draft={action:'koreksi',id:r.idTransaksi,revisi:STATE.revisi,remove,patch:{}};
   const labels={nominal:'Nominal',pokok:'Pokok awal',tenorBulan:'Tenor bulan',cicilanBulanan:'Cicilan pokok',nominalTambah:'Tambahan pinjaman',bayarPokok:'Pokok dibayar'};
   const field=(k,v,label)=>`<label>${esc(label)}<input name="${k}" type="${typeof v==='number'?'number':'text'}" value="${esc(v)}" ${k==='noHp'?'':'required'}></label>`;
